@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Contact Watch Free All</title>
+  <meta name="description" content="Watch Free All se contact karein — feedback, galat listing report, copyright/DMCA notice, bug report ya partnership ke liye message bhejein.">
+  <meta name="theme-color" content="#07070f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ff4d8d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M26 20l20 12-20 12z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="legal-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg" aria-hidden="true">
+    <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span><span class="grain"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" aria-label="Watch Free All home">
+        <span class="logo-mark" aria-hidden="true">あ</span>
+        <span class="logo-text">Watch <span>Free All</span></span>
+      </a>
+      <nav class="main-nav legal-nav" aria-label="Site links">
+        <a href="index.html">Home</a>
+        <a href="index.html#/browse">Browse</a>
+        <a href="index.html#/schedule">Schedule</a>
+        <a href="index.html#/news">News</a>
+      </nav>
+      <a class="btn btn-ghost btn-sm legal-home-btn" href="index.html">← Open Watch Free All</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <article class="legal">
+      <a class="back-link legal-back" href="index.html">← Home</a>
+      <h1>Contact Watch Free All</h1>
+      <div class="legal-updated">Feedback, galat listing, copyright ya partnership — sab welcome hai</div>
+
+      <div class="legal-card">
+        <p>Koi playlist tut gayi? Koi anime galat label ke saath hai? Ya bas feedback dena hai? Neeche form bharo — aapka message seedha Watch Free All admin ke inbox me jaata hai. Hum aam taur par <strong>2–3 working days</strong> me reply karte hain.</p>
+
+        <h2>Direct contact</h2>
+        <div class="legal-meta-grid">
+          <div class="legal-meta"><strong>Email</strong><span><a href="mailto:hello@watchfreeall.in">hello@watchfreeall.in</a></span></div>
+          <div class="legal-meta"><strong>Copyright / DMCA</strong><span>Subject: “Copyright Notice” — details <a href="dmca.html">DMCA page</a> par</span></div>
+          <div class="legal-meta"><strong>Spam / galat review report</strong><span>Topic “Review / spam report” chuno aur anime ka naam ya review link do</span></div>
+          <div class="legal-meta"><strong>Partnership / ads</strong><span>Topic “Partnership / advertising” chuno</span></div>
+        </div>
+
+        <h2>Message bhejo</h2>
+        <form class="contact-form" id="contact-form" novalidate>
+          <label>Naam
+            <input type="text" id="c-name" name="name" maxlength="80" placeholder="Aapka naam" autocomplete="name" required>
+          </label>
+          <label>Email (optional — reply ke liye)
+            <input type="email" id="c-email" name="email" maxlength="140" placeholder="aap@example.com" autocomplete="email">
+          </label>
+          <label>Topic
+            <select id="c-topic" name="topic">
+              <option value="General">General / feedback</option>
+              <option value="Broken link or wrong info">Broken link / galat jaankari</option>
+              <option value="Review or spam report">Review / spam report</option>
+              <option value="Copyright / DMCA">Copyright / DMCA</option>
+              <option value="Bug report">Bug report</option>
+              <option value="Partnership / advertising">Partnership / advertising</option>
+            </select>
+          </label>
+          <label>Message
+            <textarea id="c-message" name="message" maxlength="2000" placeholder="Apna message likho (kam se kam 5 characters)…" required></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit" id="contact-submit">Message bhejo →</button>
+          <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+          <p class="legal-note">Message bhejne se aap hamari <a href="privacy.html">Privacy Policy</a> aur <a href="terms.html">Terms of Use</a> se sehmat hote ho. Ye form spam se bachne ke liye rate-limited hai. Copyright complaints ke liye <a href="dmca.html">DMCA page</a> par di gayi details follow karein.</p>
+        </form>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom">
+      <span>© <span id="year">2026</span> Watch Free All. Official embeds only; no videos are hosted here.</span>
+      <span><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="dmca.html">DMCA</a> · <a href="contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      var form = document.getElementById("contact-form");
+      var status = document.getElementById("contact-status");
+      var btn = document.getElementById("contact-submit");
+      if (!form) return;
+
+      function setStatus(message, isError) {
+        status.textContent = message;
+        status.classList.toggle("err", Boolean(isError));
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var name = document.getElementById("c-name").value.trim();
+        var email = document.getElementById("c-email").value.trim();
+        var topic = document.getElementById("c-topic").value;
+        var message = document.getElementById("c-message").value.trim();
+
+        if (!name) {
+          setStatus("Please apna naam likhein.", true);
+          document.getElementById("c-name").focus();
+          return;
+        }
+        if (message.length < 5) {
+          setStatus("Message kam se kam 5 characters ka hona chahiye.", true);
+          document.getElementById("c-message").focus();
+          return;
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setStatus("Email address sahi nahi lag raha.", true);
+          document.getElementById("c-email").focus();
+          return;
+        }
+
+        var oldLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Bheja ja raha hai…";
+        setStatus("", false);
+
+        fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ name: name, email: email, topic: topic, message: message })
+        })
+          .then(function (response) {
+            return response.json().catch(function () { return null; }).then(function (payload) {
+              if (!response.ok) {
+                var err = new Error((payload && payload.error) || "Message bheja nahi ja saka.");
+                err.status = response.status;
+                throw err;
+              }
+              return payload;
+            });
+          })
+          .then(function () {
+            form.reset();
+            setStatus("Shukriya, " + name + "! Aapka message mil gaya — hum jaldi reply karenge.", false);
+            btn.textContent = "Bhej diya ✓";
+            setTimeout(function () { btn.textContent = oldLabel; }, 2600);
+          })
+          .catch(function (error) {
+            var offline = !error || error.message === "Failed to fetch" || error.name === "TypeError" || error.status === 404 || error.status === 405;
+            setStatus(offline
+              ? "Contact form is offline right now. Please email us at hello@watchfreeall.in instead."
+              : (error.message || "Message bheja nahi ja saka. Thodi der baad try karein."), true);
+            btn.textContent = oldLabel;
+          })
+          .then(function () {
+            btn.disabled = false;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
