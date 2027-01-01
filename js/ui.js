@@ -312,7 +312,7 @@
       return;
     }
     const gate = (AK.state.settings && AK.state.settings.adGate) || {};
-    if (!gate.enabled || Number(gate.duration) <= 0 || AK.hasAdPass()) {
+    if (!gate.enabled || AK.hasAdPass()) {
       AK.openPlayer(anime, playlist);
       return;
     }
@@ -334,7 +334,6 @@
   AK.openAdGate = function (anime, playlist) {
     const settings = AK.state.settings || {};
     const gate = settings.adGate || {};
-    const duration = Math.max(1, Math.min(30, Math.round(Number(gate.duration) || 5)));
     const accent = AK.toHex(gate.accent, "#7c5cff");
     const brand = settings.siteName || "Watch Free All";
     const tagline = settings.tagline || "Official anime. Free. Legal.";
@@ -353,62 +352,21 @@
       `<h2 class="ad-headline">${esc(gate.headline || "Ek chhota break, phir anime!")}</h2>` +
       `<p class="ad-body">${esc(gate.body || "")}</p>` +
       `<a class="btn btn-ghost btn-sm" href="${esc(ctaUrl)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(gate.ctaText || "Learn more")} →</a>` +
-      `<div class="ad-progress" aria-hidden="true"><span data-ad-bar></span></div>` +
       `<div class="ad-footer">` +
-        `<span class="ad-timer" data-ad-timer role="timer">Ad ke baad player khulega · ${duration}s</span>` +
-        `<button class="btn btn-primary btn-sm" type="button" data-ad-go disabled>Player kholo ▶</button>` +
+        `<span class="ad-timer">Ad poora dekhein, phir player kholein — koi time limit nahi</span>` +
+        `<button class="btn btn-primary btn-sm" type="button" data-ad-go>Player kholo ▶</button>` +
       `</div>` +
-      `<p class="ad-note">Sponsored slot — ${esc(brand)} ko free rakhne ke liye. Is session ke liye ek hi ad, phir agli baar player seedha khulega. Player official YouTube channel se embed hota hai.</p>`,
+      `<p class="ad-note">Sponsored slot — ${esc(brand)} ko free rakhne ke liye. Ad tab tak poora dikhta hai jab tak aap player nahi kholte. Is session ke liye ek hi ad, phir agli baar player seedha khulega. Player official YouTube channel se embed hota hai.</p>`,
       { className: "ad-modal", label: "Advertisement — player khulne wala hai" }
     );
 
-    const bar = AK.$("[data-ad-bar]");
-    const timer = AK.$("[data-ad-timer]");
     const go = AK.$("[data-ad-go]");
-    const totalMs = duration * 1000;
-    const start = performance.now();
-    let finished = false;
-
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      AK.clearModalTimers();
-      AK.grantAdPass();
-      AK.closeModal();
-      AK.openPlayer(anime, playlist);
-    };
-
     if (go) {
       go.addEventListener("click", () => {
-        if (!go.disabled) finish();
+        AK.grantAdPass();
+        AK.closeModal();
+        AK.openPlayer(anime, playlist);
       });
-    }
-
-    const tick = () => {
-      const elapsed = Math.min(totalMs, performance.now() - start);
-      const remain = Math.max(0, totalMs - elapsed);
-      if (bar) bar.style.width = `${(elapsed / totalMs) * 100}%`;
-      if (remain > 0) {
-        if (timer) timer.textContent = `Ad ke baad player khulega · ${Math.ceil(remain / 1000)}s`;
-        return;
-      }
-      if (timer) timer.textContent = "Ad poora hua — player khul raha hai…";
-      if (go) {
-        go.disabled = false;
-        go.textContent = "Player khulega…";
-      }
-      AK.clearModalTimers();
-      if (!finished) {
-        AK.state.modalTimer = setTimeout(() => {
-          AK.state.modalTimer = null;
-          finish();
-        }, 300);
-      }
-    };
-
-    tick();
-    if (!finished && !AK.state.modalTimer) {
-      AK.state.adInterval = setInterval(tick, 100);
     }
   };
 
